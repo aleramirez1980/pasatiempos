@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Pasatiempos — Minijuegos gratis en el navegador</title>
+<meta name="description" content="21 minijuegos gratis: puzzle, sudoku, kakuro, sopa de letras, crucigramas, flow, tutti frutti, solitario, buscaminas, trivia y más. Sin descargas.">
+<meta property="og:title" content="Pasatiempos — Minijuegos gratis">
+<meta property="og:description" content="Puzzle, sudoku, kakuro, crucigramas, flow, laberintos, tutti frutti, solitario, trivia y más, en tu navegador.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f08a24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<div id="hub" class="screen scroll">
+  <div class="hub">
+    <div class="hbrand">
+      <div><div class="hlogo">Pasa<span>tiempos</span><i>🎲</i></div><div class="htag">Minijuegos para un ratito</div></div>
+      <div class="sb" style="display:flex;gap:6px"><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+    </div>
+    <div class="prof" id="hProf"></div>
+    <div class="hgames" id="hGamesGrid"></div>
+    <h3 class="hsec">Tu avance</h3>
+    <div class="prog" id="hProg"></div>
+    <p class="hnote">Tu avance se guarda en este navegador. Pronto vas a poder crear una cuenta para tenerlo en todos tus dispositivos.</p>
+    <div class="hfoot">Fotos de <a href="https://unsplash.com">Unsplash</a> (CC0, dominio público) vía <a href="https://github.com/cslr/cc0pictures">cc0pictures</a>.<br>Palabras válidas: <a href="https://github.com/rspeer/wordfreq">wordfreq</a> (CC BY-SA 4.0).<br>
+      Música: Satie, <i>Gymnopédie n.º 1</i> (int. Robin Alciatore, dominio público) y Chopin, <i>Nocturno op. 15 n.º 1</i> (int. Luke Faulkner, CC0), grabaciones de Musopen vía Wikimedia Commons.</div>
+  </div>
+</div>
+
+<!-- ================= PUZZLE · menú ================= -->
+<div id="pz-menu" class="screen scroll hidden">
+  <div class="mhead">
+    <div class="mtop">
+      <div style="display:flex;align-items:center;gap:10px"><button class="iconBtn backBtn" onclick="go('')" aria-label="Volver a la portada">‹</button><div class="logo">PUZZLE<span>100</span></div></div>
+      <div class="sb"><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+    </div>
+    <div class="msub">100 fotos reales · armalas como un rompecabezas de verdad</div>
+    <div class="seg" id="seg"></div>
+    <div class="stats">
+      <div class="stat"><b id="sDone">0</b><small>niveles completos</small></div>
+      <div class="stat"><b id="sStars">0</b><small>estrellas de 300</small></div>
+    </div>
+    <div class="mbar"><i id="sBar"></i></div>
+    <button class="photoBtn" id="photoBtn">📷 Armar una foto tuya</button>
+    <input type="file" id="fileIn" accept="image/*" class="hidden">
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="mfoot">
+    <button id="unlockAll">Desbloquear todos</button>
+    <button id="resetAll">Borrar progreso</button>
+  </div>
+</div>
+
+<!-- ================= PUZZLE · juego ================= -->
+<div id="pz-game" class="screen hidden">
+  <div class="ghead">
+    <button class="iconBtn" id="backBtn" aria-label="Volver">‹</button>
+    <div class="gtitle"><b id="gTitle">Nivel 1</b><small id="gSub"></small></div>
+    <div class="chip"><em>Mov</em><span id="gMoves">0</span></div>
+    <div class="chip"><em>⏱</em><span id="gTime">0:00</span></div>
+  </div>
+  <div class="gprog"><div class="mbar"><i id="gBar"></i></div><span id="gPlaced"></span><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+  <div id="boardWrap"><canvas id="board"></canvas><div id="loading">Cargando foto…</div><div id="toast"></div></div>
+  <div class="hint" id="gHint"></div>
+  <div class="tools">
+    <button class="tool" id="peekBtn"><span>👁</span>Mantené p/ ver</button>
+    <button class="tool" id="hintBtn"><span>💡</span>Pista</button>
+    <button class="tool" id="restartBtn"><span>↺</span>Reiniciar</button>
+  </div>
+</div>
+
+<!-- ================= MEMOTEST · menú ================= -->
+<div id="mm-menu" class="screen scroll hidden">
+  <div class="mhead">
+    <div class="mtop">
+      <div style="display:flex;align-items:center;gap:10px"><button class="iconBtn backBtn" onclick="go('')" aria-label="Volver a la portada">‹</button><div class="logo">MEMO<span>TEST</span></div></div>
+      <div class="sb"><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+    </div>
+    <div class="msub">Encontrá las parejas de fotos · 100 niveles por modo</div>
+    <div class="seg" id="mmSeg"></div>
+    <div class="stats">
+      <div class="stat"><b id="mmDone">0</b><small>niveles completos</small></div>
+      <div class="stat"><b id="mmStars">0</b><small>estrellas de 300</small></div>
+    </div>
+    <div class="mbar"><i id="mmSBar"></i></div>
+  </div>
+  <div class="grid" id="mmGrid"></div>
+  <div class="mfoot">
+    <button id="mmUnlock">Desbloquear todos</button>
+    <button id="mmReset">Borrar progreso</button>
+  </div>
+</div>
+
+<!-- ================= MEMOTEST · juego ================= -->
+<div id="mm-game" class="screen hidden">
+  <div class="ghead">
+    <button class="iconBtn" id="mmBack" aria-label="Volver">‹</button>
+    <div class="gtitle"><b id="mmTitle">Nivel 1</b><small id="mmSub"></small></div>
+    <div class="chip"><em>Intentos</em><span id="mmTries">0</span></div>
+    <div class="chip"><em>⏱</em><span id="mmTime">0:00</span></div>
+  </div>
+  <div class="gprog"><div class="mbar"><i id="mmBar"></i></div><span id="mmPairs"></span><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+  <div id="mmWrap"><div class="mboard" id="mmBoard"></div><div class="toast" id="mmToast"></div></div>
+  <div class="hint" id="mmHint"></div>
+  <div class="tools">
+    <button class="tool" id="mmPeek"><span>👁</span>Espiar</button>
+    <button class="tool" id="mmRestart"><span>↺</span>Reiniciar</button>
+  </div>
+</div>
+
+<!-- ================= PALABRA DEL DÍA ================= -->
+<div id="pw-game" class="screen hidden">
+  <div class="ghead">
+    <button class="iconBtn" onclick="go('')" aria-label="Volver a la portada">‹</button>
+    <div class="gtitle"><b>Palabra del día</b><small id="pwSub"></small></div>
+    <button class="iconBtn" id="pwHelp" aria-label="Cómo se juega">?</button>
+    <button class="iconBtn" id="pwStatsBtn" aria-label="Estadísticas">📊</button>
+  </div>
+  <div class="gprog"><div class="seg pwseg" id="pwSeg"><button data-m="dia" class="on">Del día</button><button data-m="practica">Práctica</button></div><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+  <div id="pwWrap"><div id="pwBoard"></div><div class="toast" id="pwToast"></div></div>
+  <div id="pwMsg"></div>
+  <div id="pwKeys"></div>
+</div>
+
+<!-- ================= DESLIZANTE · menú ================= -->
+<div id="sl-menu" class="screen scroll hidden">
+  <div class="mhead">
+    <div class="mtop">
+      <div style="display:flex;align-items:center;gap:10px"><button class="iconBtn backBtn" onclick="go('')" aria-label="Volver a la portada">‹</button><div class="logo">DESLI<span>ZANTE</span></div></div>
+      <div class="sb"><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+    </div>
+    <div class="msub">Deslizá las fichas y rearmá la foto · 100 niveles por modo</div>
+    <div class="seg" id="slSeg"></div>
+    <div class="stats">
+      <div class="stat"><b id="slDone">0</b><small>niveles completos</small></div>
+      <div class="stat"><b id="slStars">0</b><small>estrellas de 300</small></div>
+    </div>
+    <div class="mbar"><i id="slSBar"></i></div>
+  </div>
+  <div class="grid" id="slGrid"></div>
+  <div class="mfoot">
+    <button id="slUnlock">Desbloquear todos</button>
+    <button id="slReset">Borrar progreso</button>
+  </div>
+</div>
+
+<!-- ================= DESLIZANTE · juego ================= -->
+<div id="sl-game" class="screen hidden">
+  <div class="ghead">
+    <button class="iconBtn" id="slBack" aria-label="Volver">‹</button>
+    <div class="gtitle"><b id="slTitle">Nivel 1</b><small id="slSub"></small></div>
+    <div class="chip"><em>Mov</em><span id="slMoves">0</span></div>
+    <div class="chip"><em>⏱</em><span id="slTime">0:00</span></div>
+  </div>
+  <div class="gprog"><div class="mbar"><i id="slBar"></i></div><span id="slPct"></span><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+  <div id="slWrap"><div id="slBoard"></div><div class="toast" id="slToast"></div></div>
+  <div class="hint" id="slHint"></div>
+  <div class="tools">
+    <button class="tool" id="slPeek"><span>👁</span>Mantené p/ ver</button>
+    <button class="tool" id="slNums"><span>🔢</span>Números</button>
+    <button class="tool" id="slRestart"><span>↺</span>Reiniciar</button>
+  </div>
+</div>
+
+<!-- ================= 2048 ================= -->
+<div id="n2-game" class="screen hidden">
+  <div class="ghead">
+    <button class="iconBtn" onclick="go('')" aria-label="Volver a la portada">‹</button>
+    <div class="gtitle"><b>2048</b><small id="n2Sub"></small></div>
+    <div class="chip" id="n2ScoreChip" style="position:relative"><em>Puntos</em><span id="n2Score">0</span></div>
+    <div class="chip"><em>Récord</em><span id="n2Best">0</span></div>
+  </div>
+  <div class="gprog"><div class="seg pwseg" id="n2Seg"><button data-m="facil">Fácil 5×5</button><button data-m="dificil">Difícil 4×4</button></div><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+  <div id="n2Wrap"><div id="n2Board"></div><div class="toast" id="n2Toast"></div></div>
+  <div class="hint">Deslizá el dedo para mover las fichas</div>
+  <div class="tools">
+    <button class="tool" id="n2Undo"><span>↶</span>Deshacer</button>
+    <button class="tool" id="n2Help"><span>?</span>Cómo se juega</button>
+    <button class="tool" id="n2New"><span>↺</span>Nueva partida</button>
+  </div>
+</div>
+
+<!-- ================= TRIVIA · menú ================= -->
+<div id="tv-menu" class="screen scroll hidden">
+  <div class="mhead">
+    <div class="mtop">
+      <div style="display:flex;align-items:center;gap:10px"><button class="iconBtn backBtn" onclick="go('')" aria-label="Volver a la portada">‹</button><div class="logo">TRI<span>VIA</span></div></div>
+      <div class="sb"><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+    </div>
+    <div class="msub" id="tvMsub">Preguntas de cultura general</div>
+    <div class="tvtopics" id="tvTopics"></div>
+    <div class="seg" id="tvSeg"></div>
+    <div class="stats">
+      <div class="stat"><b id="tvDone">0</b><small>niveles superados</small></div>
+      <div class="stat"><b id="tvStars">0</b><small id="tvStarsMax">estrellas</small></div>
+    </div>
+    <div class="mbar"><i id="tvSBar"></i></div>
+  </div>
+  <div class="grid" id="tvGrid"></div>
+  <div class="mfoot">
+    <button id="tvUnlock">Desbloquear todos</button>
+    <button id="tvReset">Borrar progreso</button>
+  </div>
+</div>
+
+<!-- ================= TRIVIA · juego ================= -->
+<div id="tv-game" class="screen hidden">
+  <div class="ghead">
+    <button class="iconBtn" id="tvBack" aria-label="Volver">‹</button>
+    <div class="gtitle"><b id="tvTitle">Nivel 1</b><small id="tvSub"></small></div>
+    <div class="chip"><em>✓</em><span id="tvHits">0</span></div>
+    <div class="chip"><em>Pts</em><span id="tvScore">0</span></div>
+  </div>
+  <div class="gprog"><div class="tvdots" id="tvDots"></div><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+  <div id="tvWrap">
+    <div class="tvtime"><div class="mbar"><i id="tvTime"></i></div><b id="tvSecs">20</b></div>
+    <div class="tvcat" id="tvCat"></div>
+    <div class="tvq" id="tvQ"></div>
+    <div class="tvopts" id="tvOpts"></div>
+    <div class="toast" id="tvToast"></div>
+  </div>
+  <div class="tools">
+    <button class="tool" id="tvHelp"><span>🪄</span>Quitar una</button>
+  </div>
+</div>
+
+<!-- ================= CRUCIGRAMAS · menú ================= -->
+<div id="cw-menu" class="screen scroll hidden">
+  <div class="mhead">
+    <div class="mtop">
+      <div style="display:flex;align-items:center;gap:10px"><button class="iconBtn backBtn" onclick="go('')" aria-label="Volver a la portada">‹</button><div class="logo">CRUCI<span>GRAMAS</span></div></div>
+      <div class="sb"><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+    </div>
+    <div class="msub">Completá la grilla con las definiciones · 100 niveles por modo</div>
+    <div class="seg" id="cwSeg"></div>
+    <div class="stats">
+      <div class="stat"><b id="cwDone">0</b><small>crucigramas completos</small></div>
+      <div class="stat"><b id="cwStars">0</b><small>estrellas de 300</small></div>
+    </div>
+    <div class="mbar"><i id="cwSBar"></i></div>
+  </div>
+  <div class="grid" id="cwLv"></div>
+  <div class="mfoot">
+    <button id="cwUnlock">Desbloquear todos</button>
+    <button id="cwReset">Borrar progreso</button>
+  </div>
+</div>
+
+<!-- ================= CRUCIGRAMAS · juego ================= -->
+<div id="cw-game" class="screen hidden">
+  <div class="ghead">
+    <button class="iconBtn" id="cwBack" aria-label="Volver">‹</button>
+    <div class="gtitle"><b id="cwTitle">Nivel 1</b><small id="cwSub"></small></div>
+    <button class="iconBtn" id="cwList" aria-label="Ver todas las definiciones">📋</button>
+  </div>
+  <div class="gprog"><div class="mbar"><i id="cwBar"></i></div><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
+  <div id="cwWrap"><div id="cwGrid"></div><div class="toast" id="cwToast"></div></div>
+  <div class="cwcluebar"><button class="iconBtn" id="cwPrev" aria-label="Definición anterior">‹</button><div id="cwClue"></div><button class="iconBtn" id="cwNext" aria-label="Definición siguiente">›</button></div>
+  <div class="cwtools"><button class="tool" id="cwHelp"><span>💡</span>Revelar letra</button><button class="tool hidden" id="cwCheck"><span>✔️</span>Comprobar</button></div>
+  <div id="cwKeys"></div>
+</div>
+
+<div id="modal"><div class="mcard"><div id="modalBody"></div><div id="modalBtns"></div></div></div>
+<canvas id="fx"></canvas>
+
+<script src="core.js"></script>
+<script src="games/base.js"></script>
+<script src="games/puzzle.js"></script>
+<script src="games/memotest.js"></script>
+<script src="games/palabras.js"></script>
+<script src="games/palabra.js"></script>
+<script src="games/deslizante.js"></script>
+<script src="games/n2048.js"></script>
+<script src="games/preguntas.js"></script>
+<script src="games/preguntas2.js"></script>
+<script src="games/paises.js"></script>
+<script src="games/trivia.js"></script>
+<script src="games/crucigramas_data.js"></script>
+<script src="games/crucigrama.js"></script>
+<script src="games/temas.js"></script>
+<script src="games/sopa.js"></script>
+<script src="games/sudoku.js"></script>
+<script src="games/buscaminas.js"></script>
+<script src="games/ahorcado.js"></script>
+<script src="games/nonogramas_data.js"></script>
+<script src="games/nonograma.js"></script>
+<script src="games/bloques.js"></script>
+<script src="games/solitario.js"></script>
+<script src="games/conexiones_data.js"></script>
+<script src="games/conexiones.js"></script>
+<script src="games/flow.js"></script>
+<script src="games/tuberias.js"></script>
+<script src="games/kakuro_data.js"></script>
+<script src="games/kakuro.js"></script>
+<script src="games/laberinto.js"></script>
+<script src="games/tutti_data.js"></script>
+<script src="games/tutti.js"></script>
+<script src="games/simon.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
