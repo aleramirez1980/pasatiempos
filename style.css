@@ -689,7 +689,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .acout{flex:none;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px}
 /* ---------- portada: pestañas Juegos / Mi progreso ---------- */
 #hub .hub{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-.htabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:6px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,#0e101400)}
+.htabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;gap:6px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,#0e101400)}
 .htabs button{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:16px;padding:8px 0 7px;font-size:20px;line-height:1}
 .htabs button span{font-size:12px;font-weight:800}
 .htabs button.on{background:var(--acc);border-color:var(--acc);color:#16110f}
@@ -709,3 +709,20 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .tt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
 .tt b{display:block;font-size:20px;color:var(--acc2)}
 .tt small{display:block;color:var(--mute);font-size:11px;margin-top:4px;line-height:1.3}
+/* ---------- elegir música ---------- */
+.mlist{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px;text-align:left}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:9px 12px;color:var(--text);text-align:left}
+.mrow i{font-style:normal;font-size:22px;width:28px;text-align:center;flex:none}
+.mrow span{flex:1;min-width:0}
+.mrow b{display:block;font-size:15px}
+.mrow small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.mrow.on{border-color:var(--acc);background:#2a1d1a}
+.mrow.on b::after{content:' ✓';color:var(--acc)}
+.mmine{background:#0003;border-radius:12px;padding:8px 10px;margin-top:4px;text-align:left}
+.mmine small{display:block;color:var(--mute);font-size:11px;margin-top:6px}
+.msong{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0}
+.msong span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msong button{border:none;background:transparent;color:var(--mute);font-size:15px;padding:2px 6px}
+.madd{display:block;text-align:center;border:1px dashed var(--line);border-radius:10px;padding:8px;margin-top:6px;font-weight:700;font-size:14px;color:var(--acc);cursor:pointer}
+.mvol{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16px}
+.mvol input{flex:1;accent-color:var(--acc)}
