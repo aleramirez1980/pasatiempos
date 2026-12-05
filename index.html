@@ -24,13 +24,22 @@
       <div class="sb" style="display:flex;gap:6px"><button class="snd musBtn" aria-label="Música">🎵</button><button class="snd sfxBtn" aria-label="Sonidos">🔊</button></div>
     </div>
     <div class="prof" id="hProf"></div>
+    <div id="hTabGames">
     <div class="hgames" id="hGamesGrid"></div>
-    <h3 class="hsec">Tu avance</h3>
-    <div class="prog" id="hProg"></div>
-    <p class="hnote">Tu avance se guarda en este navegador. Pronto vas a poder crear una cuenta para tenerlo en todos tus dispositivos.</p>
     <div class="hfoot">Fotos de <a href="https://unsplash.com">Unsplash</a> (CC0, dominio público) vía <a href="https://github.com/cslr/cc0pictures">cc0pictures</a>.<br>Palabras válidas: <a href="https://github.com/rspeer/wordfreq">wordfreq</a> (CC BY-SA 4.0).<br>
       Música: Satie, <i>Gymnopédie n.º 1</i> (int. Robin Alciatore, dominio público) y Chopin, <i>Nocturno op. 15 n.º 1</i> (int. Luke Faulkner, CC0), grabaciones de Musopen vía Wikimedia Commons.</div>
+    </div>
+    <div id="hTabProg" hidden>
+      <h3 class="hsec">Resumen</h3>
+      <div class="totals" id="hTotals"></div>
+      <h3 class="hsec">Tu rango</h3>
+      <div class="ranks" id="hRanks"></div>
+      <h3 class="hsec">Por juego</h3>
+      <div class="prog" id="hProg"></div>
+      <p class="hnote" id="hNote"></p>
+    </div>
   </div>
+  <nav class="htabs"><button data-t="">🎮<span>Juegos</span></button><button data-t="progreso">📊<span>Mi progreso</span></button></nav>
 </div>
 
 <!-- ================= PUZZLE · menú ================= -->

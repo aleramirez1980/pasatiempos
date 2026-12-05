@@ -61,13 +61,30 @@ function buildHub(){
     else d.innerHTML=`<div class="ph"><b>${g.name}</b><span>★ ${m.stars()} de ${m.maxStars()}</span></div>`+
       m.summary().map(s=>`<div class="prow"><span class="pl">${s.label}</span>${bar(s.done/s.total)}<span class="pv">${s.done}/${s.total}</span></div>`).join('');
     d.onclick=()=>go(g.id);pg.appendChild(d);});
+  // escalera de rangos
+  $('#hRanks').innerHTML=RANKS.map((r,i)=>{const got=tot>=r[0],cur=i===ri;
+    return`<div class="rk${got?' got':''}${cur?' cur':''}"><i>${r[2]}</i><div><b>${r[1]}</b><small>${r[0]?`${r[0]} estrellas`:'Para empezar'}</small></div><span>${cur?'Tu rango':got?'✓':`faltan ${r[0]-tot}`}</span></div>`;}).join('');
+  // resumen general
+  let max=0,done=0,total=0,played=0;
+  GAMES.forEach(g=>{const m=g.mod();if(m.maxStars)max+=m.maxStars();const st=m.stars();if(st>0)played++;
+    try{m.summary().forEach(x=>{if(typeof x.done==='number'&&typeof x.total==='number'){done+=x.done;total+=x.total;}});}catch(e){}});
+  $('#hTotals').innerHTML=`<div class="tt"><b>★ ${tot}</b><small>estrellas de ${max}</small></div><div class="tt"><b>${done}</b><small>niveles completos de ${total}</small></div><div class="tt"><b>${played}</b><small>juegos con estrellas de ${GAMES.length}</small></div>`;
+  const logged=window.Sync&&Sync.session;
+  $('#hNote').innerHTML=logged?'Tu avance está guardado en tu cuenta de Google.':'Tu avance se guarda en este navegador. Entrá con Google desde la portada para tenerlo en todos tus dispositivos.';
 }
+function hubTab(t){
+  const prog=t==='progreso';$('#hTabGames').hidden=prog;$('#hTabProg').hidden=!prog;
+  document.querySelectorAll('.htabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===(prog?'progreso':'')));
+  $('#hub').scrollTop=0;
+}
+document.querySelectorAll('.htabs button').forEach(b=>b.onclick=()=>{SFX.select();go(b.dataset.t);});
+$('#hProf').onclick=()=>{SFX.select();go('progreso');};
 let current='';
 function route(){
   resetBackGuard();const id=location.hash.slice(1);
   if(current&&current!==id){const g=GAMES.find(x=>x.id===current);g&&g.mod().leave();}
   closeModal();const g=GAMES.find(x=>x.id===id);
-  if(g){current=id;g.mod().home();}else{current='';showScreen('hub');buildHub();}
+  if(g){current=id;g.mod().home();}else{current='';showScreen('hub');buildHub();hubTab(id);}
   syncSndBtns();
 }
 window.addEventListener('hashchange',route);
